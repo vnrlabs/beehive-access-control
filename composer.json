@@ -1,0 +1,31 @@
+{
+    "name": "vnrlabs/access-control",
+    "description": "Native Laravel role and permission management for Beehive.",
+    "type": "library",
+    "license": "MIT",
+    "require": {
+        "php": "~8.5.0",
+        "laravel/framework": "^13.0",
+        "spatie/laravel-permission": "^8.6.1",
+        "vnrlabs/platform-contracts": "^1.0",
+        "vnrlabs/platform-hook-contracts": "^1.0"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^12.5.12"
+    },
+    "autoload": {
+        "psr-4": {
+            "VnrLabs\\Beehive\\AccessControl\\": "src/"
+        }
+    },
+    "scripts": {
+        "test": "sh tests/install-host.sh"
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "VnrLabs\\Beehive\\AccessControl\\AccessControlServiceProvider"
+            ]
+        }
+    }
+}
