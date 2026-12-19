@@ -8,7 +8,7 @@ Install the package from your configured Composer repository:
 composer require vnrlabs/access-control
 ```
 
-From this directory, run `composer validate --strict --no-check-lock` and `composer test`. The test command installs the package into an isolated Laravel host. Composer discovery loads configuration and translations without writing permission data.
+From this directory, run `composer validate --strict --no-check-lock` and `composer --working-dir=tests/ci test`. The test command installs the package into an isolated Laravel host. Composer discovery loads configuration and translations without writing permission data.
 
 Publish Spatie's native configuration and migration:
 
@@ -55,3 +55,7 @@ Role and user direct-grant operations require a synchronized current definition 
 Supplied-user reads and grant changes also authorize the freshly resolved account. The package registers `readUserAccessGrants`, `manageUserAccessRoles`, and `manageUserAccessPermissions` as native resource abilities. The default allows an authenticated operator with the corresponding operation grant to act on a compatible account visible through its model scopes. Register a policy for the host account model with `Gate::policy()` and define these methods to add tenant or account restrictions. Reserve these ability names for policies. Model scopes still constrain resolution, and writes authorize the fresh target inside the transaction.
 
 `UserAccessService::effectivePermissionGrants($target)` returns one immutable row per effective key, with a direct flag and all contributing roles. It includes retained obsolete grants and uses the configured common guard. It requires the same operation grant and target policy as `effectivePermissions($target)`, which returns only keys. Join with the independently protected catalogue when presenting labels or ownership.
+
+## Standalone CI
+
+Run `composer --working-dir=tests/ci test` with PHP 8.5, Git and Composer. The test fixture fetches the pinned standalone dependencies into a temporary directory. Development aliases exist only in the clean consumer fixture. See [migration provenance](MIGRATION_PROVENANCE.md) for the original source revision.
