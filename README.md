@@ -8,7 +8,7 @@ Install the package from your configured Composer repository:
 composer require vnrlabs/access-control
 ```
 
-From this directory, run `composer validate --strict --no-check-lock` and `composer --working-dir=tests/ci test`. The test command installs the package into an isolated Laravel host. Composer discovery loads configuration and translations without writing permission data.
+From this directory, run `composer validate --strict --no-check-lock` and `composer test`. The test command installs the package into an isolated Laravel host. Composer discovery loads configuration and translations without writing permission data.
 
 Publish Spatie's native configuration and migration:
 
@@ -58,4 +58,4 @@ Supplied-user reads and grant changes also authorize the freshly resolved accoun
 
 ## Standalone CI
 
-Run `composer --working-dir=tests/ci test` with PHP 8.5, Git and Composer. The test fixture fetches the pinned standalone dependencies into a temporary directory. Development aliases exist only in the clean consumer fixture. See [migration provenance](MIGRATION_PROVENANCE.md) for the original source revision.
+Run `composer test` with PHP 8.5 and Composer. The fixture installs Access Control from the checkout and resolves its dependencies from default Packagist. See [migration provenance](MIGRATION_PROVENANCE.md) for the original source revision.

@@ -7,23 +7,17 @@ cd "$host_dir"
 php -r '
 $root = $argv[1];
 $manifest = json_decode(file_get_contents($root."/composer.json"), true, flags: JSON_THROW_ON_ERROR);
-$repositories = [];
-foreach (["access-control", "platform-hook-contracts", "platform-contracts"] as $name) {
-    $repositories[] = [
-        "type" => "path",
-        "url" => $name === "access-control" ? $root : $argv[2]."/".$name,
-        "options" => ["versions" => ["vnrlabs/".$name => "1.x-dev"]],
-    ];
-}
 echo json_encode([
     "name" => "example/access-control-host",
-    "repositories" => $repositories,
-    "require" => ["laravel/framework" => "^13.0", "vnrlabs/access-control" => "^1.0"],
+    "repositories" => [[
+        "type" => "path",
+        "url" => $root,
+        "options" => ["versions" => ["vnrlabs/access-control" => "1.x-dev"]],
+    ]],
+    "require" => ["laravel/framework" => "^13.0", "vnrlabs/access-control" => "1.x-dev"],
     "require-dev" => $manifest["require-dev"],
-    "minimum-stability" => "dev",
-    "prefer-stable" => true,
 ], JSON_THROW_ON_ERROR);
-' "$package_dir" "${BEEHIVE_TEST_DEPENDENCIES:?Run composer --working-dir=tests/ci test or point BEEHIVE_TEST_DEPENDENCIES to staged checkouts}" > composer.json
+' "$package_dir" > composer.json
 composer install --no-interaction --no-progress
 mkdir -p bootstrap/cache config
 vendor/bin/phpunit --fail-on-risky --bootstrap vendor/autoload.php "$package_dir/tests"
